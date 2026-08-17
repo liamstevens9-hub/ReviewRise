@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReviewRise | Build a reputation that wins customers</title>
+<meta name="description" content="ReviewRise helps local businesses generate genuine customer reviews and manage their online reputation.">
+<style>
+:root{
+  --navy:#0b1220; --blue:#2563eb; --cyan:#22d3ee; --text:#172033;
+  --muted:#64748b; --bg:#f8fafc; --white:#fff; --line:#e2e8f0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(226,232,240,.8)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:24px;font-weight:800;letter-spacing:-1px}.logo span{color:var(--blue)}
+nav{display:flex;gap:28px;align-items:center;font-size:14px;font-weight:600;color:#475569}
+nav a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:12px 19px;font-weight:700;font-size:14px;border:1px solid transparent;transition:.2s}
+.btn-primary{background:var(--blue);color:white;box-shadow:0 8px 22px rgba(37,99,235,.22)}
+.btn-primary:hover{transform:translateY(-2px);background:#1d4ed8}
+.btn-light{background:white;border-color:var(--line)}
+.hero{padding:92px 0 80px;background:radial-gradient(circle at 80% 20%,rgba(34,211,238,.17),transparent 28%),linear-gradient(135deg,#f8fbff 0%,#eef5ff 100%)}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:60px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#eaf2ff;color:#1d4ed8;border:1px solid #dbeafe;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;margin-bottom:22px}
+.dot{width:7px;height:7px;border-radius:50%;background:#22c55e}
+h1{font-size:clamp(44px,6vw,70px);line-height:1.02;letter-spacing:-3px;color:var(--navy);margin-bottom:24px}
+h1 span{color:var(--blue)}
+.hero p{font-size:19px;color:#64748b;max-width:620px;margin-bottom:32px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:22px;margin-top:28px;color:#64748b;font-size:13px}.trust strong{color:#172033}
+.dashboard{background:var(--navy);border-radius:22px;padding:22px;box-shadow:0 25px 60px rgba(15,23,42,.18);transform:rotate(1deg)}
+.window{background:white;border-radius:15px;overflow:hidden}
+.window-top{height:44px;background:#f1f5f9;display:flex;align-items:center;gap:6px;padding:0 15px}
+.window-top i{width:8px;height:8px;border-radius:50%;background:#cbd5e1}
+.panel{padding:24px}.rating{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.big{font-size:40px;font-weight:800;color:var(--navy)}.stars{color:#f59e0b;letter-spacing:2px}
+.review{border:1px solid var(--line);padding:15px;border-radius:12px;margin-top:12px}.review small{color:#94a3b8}.review p{font-size:13px;color:#475569;margin-top:5px}
+.reply{margin-top:10px;padding:10px;background:#eff6ff;border-radius:9px;font-size:12px;color:#1e40af}
+section{padding:86px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 48px}.eyebrow{color:var(--blue);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:9px}
+h2{font-size:40px;letter-spacing:-1.7px;color:var(--navy);line-height:1.1;margin-bottom:14px}.section-head p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 8px 30px rgba(15,23,42,.04)}.icon{width:44px;height:44px;border-radius:12px;background:#eaf2ff;color:var(--blue);display:grid;place-items:center;font-weight:800;margin-bottom:20px}.card h3{margin-bottom:8px;color:var(--navy)}.card p{font-size:14px;color:var(--muted)}
+.pricing{background:#0b1220;color:white}.pricing h2{color:white}.pricing .section-head p{color:#94a3b8}.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.price{background:#111b2e;border:1px solid #26344d;border-radius:18px;padding:28px}.price.featured{border-color:#3b82f6;box-shadow:0 0 0 1px #3b82f6}.price h3{font-size:20px}.amount{font-size:38px;font-weight:800;margin:16px 0}.amount small{font-size:13px;color:#94a3b8;font-weight:500}.price ul{list-style:none;color:#cbd5e1;font-size:14px;margin:20px 0 26px}.price li{margin:10px 0}.price li:before{content:"✓";color:#22d3ee;font-weight:800;margin-right:9px}
+.cta{background:linear-gradient(135deg,#2563eb,#0ea5e9);color:white;border-radius:24px;padding:58px;text-align:center}.cta h2{color:white}.cta p{max-width:600px;margin:0 auto 25px;color:#dbeafe}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:start}.contact p{color:var(--muted)}form{background:white;border:1px solid var(--line);border-radius:16px;padding:25px}.field{margin-bottom:14px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:12px;font:inherit;outline:none}.field textarea{height:110px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#60a5fa;box-shadow:0 0 0 3px #dbeafe}
+footer{background:#07101d;color:#94a3b8;padding:30px 0;font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px}
+@media(max-width:850px){nav{display:none}.hero-grid,.contact{grid-template-columns:1fr}.cards,.price-grid{grid-template-columns:1fr}.hero{padding-top:60px}.dashboard{transform:none}h1{letter-spacing:-2px}.trust{flex-wrap:wrap}.cta{padding:40px 24px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="#">Review<span>Rise</span></a>
+    <nav><a href="#how">How it works</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a><a class="btn btn-primary" href="#contact">Get a free audit</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+<div class="container hero-grid">
+<div>
+  <div class="badge"><span class="dot"></span> Genuine reviews. Better reputation.</div>
+  <h1>Turn happy customers into <span>more business.</span></h1>
+  <p>ReviewRise helps local businesses build a stronger Google reputation with genuine customer review campaigns and professional review management.</p>
+  <div class="actions"><a class="btn btn-primary" href="#contact">Get your free review audit</a><a class="btn btn-light" href="#how">See how it works</a></div>
+  <div class="trust"><span>✓ No fake reviews</span><span>✓ Simple monthly pricing</span><span>✓ Built for local businesses</span></div>
+</div>
+<div class="dashboard">
+  <div class="window">
+    <div class="window-top"><i></i><i></i><i></i></div>
+    <div class="panel">
+      <div class="rating"><div><div class="big">4.8</div><div class="stars">★★★★★</div></div><strong style="color:#16a34a">+24 reviews</strong></div>
+      <div class="review"><small>Sarah M. · 2 days ago</small><p>Excellent service from start to finish. Would definitely recommend.</p><div class="reply">Thanks Sarah! We're delighted you were happy with the service.</div></div>
+      <div class="review"><small>James R. · 5 days ago</small><p>Really helpful team and a great job. Thank you!</p><div class="reply">Thanks James — we really appreciate your feedback.</div></div>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+
+<section id="how">
+<div class="container">
+<div class="section-head"><div class="eyebrow">How it works</div><h2>A better reputation, without the hassle.</h2><p>We make it easier for your genuine customers to leave feedback while taking the time-consuming review management off your hands.</p></div>
+<div class="cards">
+<div class="card"><div class="icon">01</div><h3>We set up your system</h3><p>We create a simple review-request process that fits naturally into your existing customer journey.</p></div>
+<div class="card"><div class="icon">02</div><h3>Customers leave feedback</h3><p>Happy customers get a straightforward way to share their genuine experience on Google.</p></div>
+<div class="card"><div class="icon">03</div><h3>We manage your reputation</h3><p>We monitor reviews, provide professional responses and give you a clear monthly performance report.</p></div>
+</div>
+</div>
+</section>
+
+<section id="services" style="background:#eef4fb">
+<div class="container">
+<div class="section-head"><div class="eyebrow">What we do</div><h2>Everything you need to look great online.</h2></div>
+<div class="cards">
+<div class="card"><div class="icon">★</div><h3>Review Generation</h3><p>Make it easy for real customers to leave genuine reviews after using your service.</p></div>
+<div class="card"><div class="icon">↗</div><h3>Review Management</h3><p>Professional responses to new reviews so your business stays active, helpful and trustworthy.</p></div>
+<div class="card"><div class="icon">◎</div><h3>Profile Optimisation</h3><p>Improve the information customers see when they discover your business on Google.</p></div>
+</div>
+</div>
+</section>
+
+<section id="pricing" class="pricing">
+<div class="container">
+<div class="section-head"><div class="eyebrow">Simple pricing</div><h2>One simple price. Everything you need.</h2><p>No complicated packages or confusing pricing.</p></div>
+<div style="max-width:560px;margin:0 auto">
+<div class="price featured" style="text-align:center">
+<h3>ReviewRise</h3>
+<div class="amount">£30 <small>/ month</small></div>
+<ul style="text-align:left">
+<li>Review monitoring</li>
+<li>Professional review responses</li>
+<li>Genuine review-request system</li>
+<li>Google Business Profile checks</li>
+<li>Monthly performance report</li>
+<li>Email support</li>
+</ul>
+<a class="btn btn-primary" href="#contact">Get started</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<div class="contact">
+<div><div class="eyebrow">Let's talk</div><h2>Find out what your Google reputation is really worth.</h2><p>Get a free, no-obligation review audit. We'll identify the biggest opportunities and show you where your online reputation can improve.</p><br><p><strong>Email:</strong> hello@reviewrise.co.uk</p></div>
+<form onsubmit="event.preventDefault(); alert('Thanks! This demo form is ready to connect to your email or CRM.');">
+<div class="field"><label>Your name</label><input required placeholder="John Smith"></div>
+<div class="field"><label>Business name</label><input required placeholder="ABC Plumbing"></div>
+<div class="field"><label>Email address</label><input type="email" required placeholder="john@example.com"></div>
+<div class="field"><label>How can we help?</label><textarea placeholder="Tell us a little about your business..."></textarea></div>
+<button class="btn btn-primary" style="width:100%">Request my free audit</button>
+</form>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container"><div class="cta"><h2>Ready to rise above the competition?</h2><p>Start building a stronger reputation with ReviewRise.</p><a class="btn" style="background:white;color:#1d4ed8" href="#contact">Get your free audit</a></div></div>
+</section>
+</main>
+
+<footer><div class="container foot"><div><strong style="color:white">ReviewRise</strong> — Build a reputation that wins customers.</div><div>© 2026 ReviewRise. All rights reserved.</div></div></footer>
+</body>
+</html>
